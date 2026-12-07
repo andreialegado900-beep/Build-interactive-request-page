@@ -5,31 +5,100 @@
     <title>Developer Registration</title>
     <link rel="stylesheet" href="style.css">
 </head>
+<body>
 <header>
     <h1>Project Sim Racing</h1>
     <p>we bring real life to digital feel simulation</p>
 </header>
+
+
 <h2>Project Sim Racing Recruitment</h2>
-<body>
+<section>
+    <h3>We are looking for new developers and engineers to join our team</h3>
     <p>We are recruiting new developer and engineers, we Project Sim Racing are in development and searching new devs and engineers to create a new and recreation of real life racing sport</p>
-</body>
-<form action="/submit_form.php" method="post">
+</section>
+<section>
+<h3>Qualifications</h3>
+<ul>
+    <li>Bachelor's degree in Computer Science, Engineering, or a related field</li>
+    <li>3+ years of experience in software development</li>
+    <li>Proficiency in C++, Python, or other relevant programming languages</li>
+    <li>Experience with game development frameworks and engines</li>
+    <li>Strong problem-solving and analytical skills</li>
+</ul>
+</section>
+<form id="registrationForm" novalidate>
     <h3>Register Here:</h3>
     <label for="First name">First Name:</label>
-    <input type= "text" name="First name">
+    <input type= "text" name="First name" required>
     <label for="Last name">Last Name:</label>
-    <input type= "text" name="Last name">
+    <input type= "text" name="Last name" required>
+    <br>
+    <label for="dob">Date of Birth:</label>
+    <input type= "date" name="dob" required>
+    <label for="phone">Phone Number:</label>
+    <input type= "tel" name="phone" required>
+    <br>
+    <label for="address">Address:</label>
+    <input type= "text" name="address" required>
+    <br>
+    <label for="city">City:</label>
+    <input type= "text" name="city" required>
     <br>
     <label for="email">Email:</label>
-    <input type= "email" name="email">
+    <input type= "email" name="email" required>
     <br>
     <label for="message">Introduce Yourself with your expertise</label>
-    <br>
-    <textarea id="message" name="message"></textarea>
-    <br>
+    <textarea id="message" name="message" required></textarea>
     <label for="resume">Send your resume</label>
     <input type="file" name="resume">
     <br>
     <button type="submit">Submit</button>
-    <button type="reset">Clear</label>
+    <button type="reset">Clear</button>
 </form>
+<section id="result">
+
+    <div id="successMessage" style="display:none; color:green;">
+        <h3>Registration Successful!</h3>
+        <p>Thank you for applying to Project Sim Racing!</p>
+    </div>
+
+    <div id="failMessage" style="display:none; color:red;">
+        <h3>Registration Failed!</h3>
+        <p>Please check your information and try again.</p>
+    </div>
+
+</section>
+</body>
+
+<script>
+const form = document.getElementById("registrationForm");
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let success = document.getElementById("successMessage");
+    let fail = document.getElementById("failMessage");
+
+    success.style.display = "none";
+    fail.style.display = "none";
+
+    if (form.checkValidity()) {
+
+        success.style.display = "block";
+        form.reset();
+
+    } else {
+
+        fail.style.display = "block";
+
+    }
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+});
+</script>
